@@ -80,18 +80,19 @@ describe("phone intake launch configuration", () => {
 
   test("discloses AI, privacy, limits, emergency advice, and sensitive-evidence safety", () => {
     const html = render(settings);
-    for (const text of ["AI agent, not a person", 'href="/privacy"', "not emergency help",
+    for (const text of ["AI assistant, not a person", "With your consent", "is transcribed and saved with your report", 'href="/privacy"', "not emergency help",
       "call 911", "cannot guarantee", "wallet recovery phrases", "report reference if one was provided"]) {
       expect(html).toContain(text);
     }
     expect(html).not.toContain("report has been saved");
   });
 
-  test("recording notice is explicit when recording is configured", () => {
-    expect(render(settings)).toContain("If recording is offered");
+  test("normal calls disclose transcription without audio; audio notice requires explicit config", () => {
+    expect(render(settings)).toContain("Audio is not recorded");
+    expect(render(settings)).not.toContain("Calls are also audio-recorded");
     const html = render({ ...settings, PHONE_INTAKE_RECORDING_ENABLED: "true" });
-    expect(html).toContain("Calls are recorded");
-    expect(html).toContain("ask for your consent before recording");
+    expect(html).toContain("Calls are also audio-recorded only with your consent");
+    expect(html).not.toContain("Audio is not recorded");
     expect(html).toContain("decline");
   });
 });

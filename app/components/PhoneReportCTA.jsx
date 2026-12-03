@@ -34,10 +34,11 @@ export default function PhoneReportCTA({ config = getPhoneIntakeConfig() }) {
           )}
           {config.enabled && (
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              You will speak with an AI agent, not a person.
+              This is an AI assistant, not a person. With your consent, the interview
+              is transcribed and saved with your report.
               {config.recordingEnabled
-                ? " Calls are recorded. The agent must ask for your consent before recording; you can decline and use the online form instead."
-                : " If recording is offered, the agent must explain it and ask for your consent first. You can use the online form instead."}
+                ? " Calls are also audio-recorded only with your consent. You can decline and use the online form instead."
+                : " Audio is not recorded. You can use the online form instead."}
             </p>
           )}
         </div>

@@ -14,7 +14,7 @@ and responsive content grid. Existing online reporting remains available.
 | `PHONE_INTAKE_EVIDENCE_EMAIL` | unset | Approved, monitored evidence inbox; do not use the general contact address without approval |
 | `PHONE_INTAKE_EVIDENCE_EMAIL_READY` | false | Exact string `true` only once a dedicated mailbox/MX and inbound adapter are active |
 | `PHONE_INTAKE_SMS_READY` | false | Exact string `true` only after toll-free verification and inbound texting checks |
-| `PHONE_INTAKE_RECORDING_ENABLED` | false | Exact string `true` if the voice service records calls |
+| `PHONE_INTAKE_RECORDING_ENABLED` | false | Leave false for normal transcript-only calls; exact string `true` only if audio recording is separately enabled |
 
 No contacts are published until enabled with a valid number and verified secure
 upload follow-up. Missing/invalid settings show “coming soon” and the online
@@ -37,7 +37,10 @@ disabled without its dedicated token and the existing Brevo server key.
 
 1. Confirm the assigned phone number and secure-upload follow-up with the owner.
 2. Call the actual voice service. Confirm AI disclosure, interview flow, failure
-   handling, and consent before any recording. Align the recording flag with actual
+   handling, and consent before transcription/storage. Normal inbound calls save
+   a written transcript, not an audio recording. The active CTA always discloses
+   consented transcription; it explicitly says audio is not recorded by default.
+   Align the optional audio-recording flag with actual
    provider behavior and the approved privacy policy. Website copy is not a
    substitute for in-call disclosure/consent.
 3. Confirm successful completion persists the interview before the agent claims
