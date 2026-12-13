@@ -89,6 +89,11 @@ export default function WallOfShamePage() {
                 <span className="text-red-600">total reported lost</span>
               </div>
             )}
+            {data.meta?.computedAt && (
+              <div className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs text-slate-500 self-center">
+                Updated {new Date(data.meta.computedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -98,6 +103,12 @@ export default function WallOfShamePage() {
           <strong>Error loading data:</strong> {err}
         </div>
       )}
+
+      <p className="mt-4 text-xs text-slate-500">
+        Based on every report in the selected range, including public BBB Scam Tracker, ChainAbuse and
+        community reports. Payment methods and gift card brands count reports that name them in the report
+        details or the victim&apos;s own words; one report can name more than one.
+      </p>
 
       {/* Main grid */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -259,7 +270,7 @@ function RankingCard({ title, icon, items, loading, color = "slate" }) {
                         {row.name}
                       </span>
                       <span className="text-xs text-slate-500 shrink-0 tabular-nums">
-                        {row.count} {row.count === 1 ? "report" : "reports"}
+                        {row.count.toLocaleString()} {row.count === 1 ? "report" : "reports"}
                       </span>
                     </div>
                     <div className="mt-1 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">

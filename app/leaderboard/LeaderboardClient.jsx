@@ -15,7 +15,7 @@ export default function LeaderboardClient() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
-  const [activeTab, setActiveTab] = useState("giftCardBrands");
+  const [activeTab, setActiveTab] = useState("states");
 
   useEffect(() => {
     let abort = false;
@@ -43,9 +43,10 @@ export default function LeaderboardClient() {
   const items = data?.[activeTab] || [];
   const tabConfig = TABS.find((t) => t.key === activeTab);
 
-  // Compute totals for summary bar
-  const totalReports = items.reduce((s, i) => s + i.count, 0);
-  const totalAmount = items.reduce((s, i) => s + (i.amount || 0), 0);
+  // Window totals come from the server (every report, not just the rows in this tab).
+  const totalReports = data?.meta?.totalReports || 0;
+  const totalAmount = data?.meta?.totalAmountLost || 0;
+  const updated = data?.meta?.computedAt ? new Date(data.meta.computedAt) : null;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -85,8 +86,13 @@ export default function LeaderboardClient() {
         {data?.meta && (
           <div className="flex gap-2 text-xs text-slate-400">
             <span className="rounded bg-slate-100 px-2 py-1">
-              {(data.meta.totalGiftCardReports + data.meta.totalCaseIntakes).toLocaleString()} total reports
+              {(data.meta.totalReports || 0).toLocaleString()} total reports
             </span>
+            {updated && (
+              <span className="rounded bg-slate-100 px-2 py-1">
+                Updated {updated.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
+              </span>
+            )}
           </div>
         )}
       </div>
@@ -121,7 +127,7 @@ export default function LeaderboardClient() {
         <div className="mt-6 flex flex-wrap gap-3">
           <div className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm">
             <span className="font-semibold text-slate-900">{totalReports.toLocaleString()}</span>{" "}
-            <span className="text-slate-500">reports</span>
+            <span className="text-slate-500">reports in this range</span>
           </div>
           {totalAmount > 0 && (
             <div className="rounded-lg bg-red-50 px-3 py-1.5 text-sm">
@@ -144,7 +150,14 @@ export default function LeaderboardClient() {
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-8 text-center">
             <p className="text-slate-500">No data yet for this range.</p>
           </div>
-        ) : (
+        ) : null}
+        {!loading && items.length > 0 && activeTab !== "states" && (
+          <p className="mb-3 text-xs text-slate-500">
+            Counts reports that name this {activeTab === "giftCardBrands" ? "gift card brand" : "payment method"} in
+            the report details or the victim&apos;s own words. One report can name more than one.
+          </p>
+        )}
+        {loading || items.length === 0 ? null : (
           <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {/* Table header */}
             <div className="grid grid-cols-12 gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
