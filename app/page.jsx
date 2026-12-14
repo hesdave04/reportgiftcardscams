@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 import HowItWorks from "./components/HowItWorks";
+import PhoneReportCTA from "./components/PhoneReportCTA";
 import LiveStats from "./components/LiveStats";
 import ReportForm from "./components/ReportForm";
 
@@ -64,6 +65,8 @@ export default function HomePage() {
 
       {/* Main content */}
       <div className="mx-auto max-w-6xl px-4 py-10">
+        <PhoneReportCTA />
+
         {/* How It Works */}
         <HowItWorks />
 

@@ -1,3 +1,6 @@
+export const dynamic = "force-dynamic";
+
+import PhoneReportCTA from "@/app/components/PhoneReportCTA";
 import CaseBuilder from "@/app/components/CaseBuilder";
 
 export const metadata = {
@@ -7,5 +10,12 @@ export const metadata = {
 };
 
 export default function CaseBuilderPage() {
-  return <CaseBuilder />;
+  return (
+    <>
+      <div className="mx-auto max-w-6xl px-4 pt-8">
+        <PhoneReportCTA />
+      </div>
+      <CaseBuilder />
+    </>
+  );
 }
