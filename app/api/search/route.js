@@ -1,5 +1,7 @@
 // app/api/search/route.js
 export const dynamic = 'force-dynamic';
+// Next 14 otherwise freezes database reads in its data cache.
+export const fetchCache = "force-no-store";
 export const revalidate = 0;
 export const runtime = 'nodejs';
 

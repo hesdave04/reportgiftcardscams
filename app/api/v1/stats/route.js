@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
+// Next 14 otherwise freezes database reads in its data cache.
+export const fetchCache = "force-no-store";
 
 /**
  * GET /api/v1/stats
