@@ -6,6 +6,8 @@ import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { loadSiteStats, toLeaderboard, CACHE_HEADERS } from "@/lib/siteStats";
 
 export const dynamic = "force-dynamic";
+// Next 14 otherwise freezes database reads in its data cache.
+export const fetchCache = "force-no-store";
 export const runtime = "nodejs";
 
 export async function GET(request) {

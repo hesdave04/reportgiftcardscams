@@ -5,6 +5,8 @@ import { authenticateApiKey } from "@/lib/apiAuth";
 import { isTollFree, phoneE164FromQuery, TOLL_FREE_CAVEAT } from "@/lib/publicComplaints";
 
 export const dynamic = "force-dynamic";
+// Next 14 otherwise freezes database reads in its data cache.
+export const fetchCache = "force-no-store";
 
 /**
  * GET /api/v1/check?wallet=0x...&email=...&phone=...&url=...
